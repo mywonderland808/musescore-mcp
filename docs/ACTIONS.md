@@ -155,7 +155,7 @@ notes, and does not support deleting symbols or fretboard-diagram children.
 
 | Action | Params | Notes |
 |---|---|---|
-| `addNote` | `pitch` (MIDI), `duration`, `advanceCursorAfterAction` (bool), `voice` (opt) | |
+| `addNote` | `pitch` (MIDI), `duration`, `advanceCursorAfterAction` (bool), `voice` (opt), `replace` (opt bool; overwrite current voice note instead of joining a chord) | Prefer `replace: true` for pitch changes on multi-voice staves — `deleteSelection` is voice-blind. |
 | `addRest` | `duration`, `advanceCursorAfterAction` (bool), `voice` (opt) | |
 | `addTuplet` | `ratio`, `duration`, `advanceCursorAfterAction` (bool), `voice` (opt) | |
 | `insertMeasure` | – | At current position. |

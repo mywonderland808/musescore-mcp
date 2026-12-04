@@ -1390,12 +1390,15 @@ MuseScore {
     }
 
     // Write one note (MIDI pitch 0-127) at the cursor. At a position that
-    // already holds a chord, the pitch joins the chord instead of replacing.
+    // already holds a chord, the pitch joins the chord instead of replacing,
+    // unless replace=true (voice-scoped overwrite; safe on multi-voice staves).
     function addNote(params) {
         return writeAtSelection(params, function(cursor) {
             integer(params.pitch, "pitch (MIDI)", 0, 127);
-            cursor.addNote(params.pitch,
-                !!cursor.element && cursor.element.name === "Chord");
+            var joinChord = !!cursor.element && cursor.element.name === "Chord";
+            if (params.replace === true)
+                joinChord = false;
+            cursor.addNote(params.pitch, joinChord);
         }, "Note added");
     }
 

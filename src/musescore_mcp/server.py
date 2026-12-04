@@ -283,6 +283,8 @@ class addNoteParams(TypedDict):
     duration: Dict[Literal["numerator", "denominator"], int]
     advanceCursorAfterAction: bool
     voice: NotRequired[int]
+    # When true, overwrite the note at the cursor voice instead of joining a chord.
+    replace: NotRequired[bool]
 
 
 class addNoteAction(TypedDict):
